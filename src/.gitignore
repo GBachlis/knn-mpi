@@ -3,3 +3,4 @@ knn_blas
 knn_ring
 *.out
 knn_part1
+knn_part1_t256

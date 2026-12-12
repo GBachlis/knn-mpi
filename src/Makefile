@@ -5,7 +5,7 @@ CC     = mpicc
 CFLAGS ?= -O3 -Wall
 LDLIBS  = -lmatio -lhdf5 -lopenblas -lm
 
-all: knn_ring knn_part1
+all: knn_ring knn_part1 knn_part1_t256
 
 knn_ring: knn_ring.c knnio.c knnio.h
 	$(CC) $(CFLAGS) -o $@ knn_ring.c knnio.c $(LDLIBS)
@@ -13,6 +13,9 @@ knn_ring: knn_ring.c knnio.c knnio.h
 knn_part1: knn_part1.c knnio.c knnio.h
 	$(CC) $(CFLAGS) -o $@ knn_part1.c knnio.c $(LDLIBS)
 
+knn_part1_t256: knn_part1.c knnio.c knnio.h
+	$(CC) $(CFLAGS) -DTILE=256 -o $@ knn_part1.c knnio.c $(LDLIBS)
+
 clean:
-	rm -f knn_ring knn_part1
+	rm -f knn_ring knn_part1 knn_part1_t256
 .PHONY: all clean

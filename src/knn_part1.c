@@ -19,9 +19,14 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
+#include <sys/resource.h>
+#include <limits.h>
 
 #define K 10      // k γείτονες
-#define B 1024    // μέγεθος tile για την knn_block (ο G πιάνει B*B*8 = 8 MB)
+#ifndef TILE
+#define TILE 1024
+#endif
+#define B TILE    // μέγεθος tile για την knn_block (ο G πιάνει B*B*8 = 8 MB)
 
 // Με αυτή βάζω έναν καινούριο υποψήφιο γείτονα στη λίστα με τους k καλύτερους.
 // Στο bd κρατάω τις αποστάσεις από τη μικρότερη στη μεγαλύτερη και στο bi τα indices τους.
@@ -284,8 +289,8 @@ int main(int argc, char **argv)
     if (rank == 0) {
         const char *job  = getenv("SLURM_JOB_ID");
         const char *step = getenv("SLURM_STEP_ID");
-        printf("%s: n = %lld, d = %lld, p = %d, k = %d\n",
-               argv[1], (long long)n, (long long)d, p, K);
+        printf("%s: n = %lld, d = %lld, p = %d, k = %d, B = %d\n",
+               argv[1], (long long)n, (long long)d, p, K, B);
         printf("total %.3f s (compute max %.3f s, waiting in Waitall max %.3f s)\n",
                t_max, comp_max, comm_max);
         printf("job %s step %s\n", job ? job : "-", step ? step : "-");
@@ -317,6 +322,20 @@ int main(int argc, char **argv)
     }
 
     free(X); free(Xall); free(cur); free(next); free(idx); free(dist);
+    struct rusage ru;
+    getrusage(RUSAGE_SELF, &ru);
+    long my_kb = ru.ru_maxrss;
+    long other_kb = (rank == 0) ? 0 : my_kb;   // το rank 0 δεν μετράει στα «υπόλοιπα»
+    long others_max, others_min;
+    long other_min_in = (rank == 0) ? LONG_MAX : my_kb;
+    MPI_Reduce(&other_kb,     &others_max, 1, MPI_LONG, MPI_MAX, 0, MPI_COMM_WORLD);
+    MPI_Reduce(&other_min_in, &others_min, 1, MPI_LONG, MPI_MIN, 0, MPI_COMM_WORLD);
+    if (rank == 0) {
+    printf("memory: rank 0 %.1f MB", my_kb / 1024.0);
+    if (p > 1)
+        printf(", others %.1f - %.1f MB", others_min / 1024.0, others_max / 1024.0);
+    printf("\n");
+    }
     MPI_Finalize();
     return 0;
 }
