@@ -1,0 +1,17 @@
+job,step,data,part,p,thread,total,B,variant
+2823920,0,personal,1,64,0,37.764,1024,blocking
+2823920,1,personal,1,64,1,40.121,1024,overlap
+2823920,2,personal,1,64,0,38.453,1024,overlap
+2823920,3,personal,1,128,0,85.723,1024,overlap
+2823925,0,personal,1,64,0,31.884,1024,overlap
+2823925,1,personal,1,128,0,56.751,1024,overlap
+2823925,2,personal,1,64,0,24.642,256,overlap
+2823925,3,personal,1,128,0,15.468,256,overlap
+2823965,0,personal,1,64,0,26.430,128,overlap
+2823965,1,personal,1,128,0,16.443,128,overlap
+2823965,2,personal,1,64,0,24.560,256,overlap
+2823965,3,personal,1,128,0,16.914,256,overlap
+2823965,4,personal,1,64,0,27.672,512,overlap
+2823965,5,personal,1,128,0,18.004,512,overlap
+2823965,6,personal,1,64,0,38.821,1024,overlap
+2823965,7,personal,1,128,0,86.845,1024,overlap
