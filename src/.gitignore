@@ -2,3 +2,4 @@ knn_serial
 knn_blas
 knn_ring
 *.out
+knn_part1
