@@ -24,7 +24,7 @@
 
 #define K 10      // k γείτονες
 #ifndef TILE
-#define TILE 1024
+#define TILE 256
 #endif
 #define B TILE    // μέγεθος tile για την knn_block (ο G πιάνει B*B*8 = 8 MB)
 

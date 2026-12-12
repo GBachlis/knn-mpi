@@ -40,7 +40,7 @@
 
 #define K 10      // k γείτονες
 
-#define B 1024    // μέγεθος tile για την knn_block (ο G πιάνει B*B*8 = 8 MB)
+#define B 256    // μέγεθος tile για την knn_block (ο G πιάνει B*B*8 = 8 MB)
 
 
 
