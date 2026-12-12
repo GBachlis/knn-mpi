@@ -18,15 +18,16 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include <strings.h>
 #include <math.h>
-#include <sys/resource.h>
 #include <limits.h>
+#include <sys/resource.h>
 
 #define K 10      // k γείτονες
 #ifndef TILE
-#define TILE 256
+#define TILE 256  // μέγεθος tile, αλλάζει με -DTILE=256 στο compile
 #endif
-#define B TILE    // μέγεθος tile για την knn_block (ο G πιάνει B*B*8 = 8 MB)
+#define B TILE    // ο G πιάνει B*B*8 bytes (1024: 8 MB)
 
 // Με αυτή βάζω έναν καινούριο υποψήφιο γείτονα στη λίστα με τους k καλύτερους.
 // Στο bd κρατάω τις αποστάσεις από τη μικρότερη στη μεγαλύτερη και στο bi τα indices τους.
@@ -210,8 +211,10 @@ int main(int argc, char **argv)
     // ---- Μνήμη ----
     // cur, next: χωράνε οποιοδήποτε share, max_m = ceil(n/p)
     int64_t max_m = (n + p - 1) / p;
-    double  *cur  = malloc((size_t)(max_m * d) * sizeof(double));
-    double  *next = malloc((size_t)(max_m * d) * sizeof(double));
+    // calloc: στο mode compute το cur δεν γεμίζει ποτέ από άλλους, οπότε
+    // τα σημεία πέρα από τα δικά μου m πρέπει να είναι αρχικοποιημένα (μηδέν)
+    double  *cur  = calloc((size_t)(max_m * d), sizeof(double));
+    double  *next = calloc((size_t)(max_m * d), sizeof(double));
     int64_t *idx  = malloc((size_t)(m * K) * sizeof(int64_t));
     double  *dist = malloc((size_t)(m * K) * sizeof(double));
     if (!cur || !next || !idx || !dist) {
@@ -221,6 +224,20 @@ int main(int argc, char **argv)
     for (int64_t q = 0; q < m * K; q++) {
         idx[q]  = -1;
         dist[q] = INFINITY;
+    }
+
+    // ---- Mode, από μεταβλητή περιβάλλοντος (όπως το MPIR_CVAR_ASYNC_PROGRESS) ----
+    //   KNN_MODE=both (προεπιλογή): υπολογισμός και επικοινωνία
+    //   KNN_MODE=compute: μόνο υπολογισμός, καμία αποστολή
+    //   KNN_MODE=comm: μόνο επικοινωνία, χωρίς knn_block
+    // Κεφαλαία ή μικρά, δεν πειράζει (BOTH = both). Στα compute και comm τα αποτελέσματα είναι λάθος: χρησιμεύουν μόνο για χρόνους.
+    const char *mode_env = getenv("KNN_MODE");
+    const char *mode = mode_env ? mode_env : "both";
+    int do_comp = strcasecmp(mode, "comm") != 0;
+    int do_comm = strcasecmp(mode, "compute") != 0;
+    if (strcasecmp(mode, "both") && strcasecmp(mode, "compute") && strcasecmp(mode, "comm")) {
+        if (!rank) fprintf(stderr, "KNN_MODE must be both, compute or comm (got %s)\n", mode);
+        MPI_Abort(MPI_COMM_WORLD, 4);
     }
 
     int right = (rank + 1) % p;
@@ -241,7 +258,7 @@ int main(int argc, char **argv)
         int64_t cfirst = share_first(n, p, owner);
         int64_t mc     = share_size(n, p, owner);
 
-        if (s < p - 1) {
+        if (do_comm && s < p - 1) {
             int nowner = (rank - s - 1 + p) % p; // τι θα έρθει στο next
             int64_t nmc = share_size(n, p, nowner);
             MPI_Irecv(next, (int)(nmc * d), MPI_DOUBLE, left,  0, MPI_COMM_WORLD, &req[0]);
@@ -250,10 +267,12 @@ int main(int argc, char **argv)
 
         // υπολογισμός με το cur (σε υπο-κομμάτια), ενώ τα μηνύματα ταξιδεύουν
         double tc = MPI_Wtime();
-        compute_step(X, m, first, cur, mc, cfirst, d, K, idx, dist);
+        if (do_comp)   // στο compute το cur είναι πάντα τα δικά μου σημεία, αλλά με το mc
+                       // του owner, ώστε η δουλειά να είναι ίδια με το both
+            compute_step(X, m, first, cur, mc, cfirst, d, K, idx, dist);
         t_comp += MPI_Wtime() - tc;
 
-        if (s < p - 1) {
+        if (do_comm && s < p - 1) {
             double tw = MPI_Wtime();
             MPI_Waitall(2, req, stats);
             t_comm += MPI_Wtime() - tw;          // ό,τι ΔΕΝ κρύφτηκε
@@ -289,8 +308,8 @@ int main(int argc, char **argv)
     if (rank == 0) {
         const char *job  = getenv("SLURM_JOB_ID");
         const char *step = getenv("SLURM_STEP_ID");
-        printf("%s: n = %lld, d = %lld, p = %d, k = %d, B = %d\n",
-               argv[1], (long long)n, (long long)d, p, K, B);
+        printf("%s: n = %lld, d = %lld, p = %d, k = %d, B = %d, mode = %s\n",
+               argv[1], (long long)n, (long long)d, p, K, B, mode);
         printf("total %.3f s (compute max %.3f s, waiting in Waitall max %.3f s)\n",
                t_max, comp_max, comm_max);
         printf("job %s step %s\n", job ? job : "-", step ? step : "-");
@@ -298,7 +317,7 @@ int main(int argc, char **argv)
             printf("note: MPI gave thread level %d, not MPI_THREAD_MULTIPLE\n", provided);
 
         // τεστ: σύγκριση με knn_naive σε όλα τα σημεία
-        if (is_random) {
+        if (is_random && do_comp && do_comm) {
             int64_t *idx1  = malloc((size_t)(n * K) * sizeof(int64_t));
             double  *dist1 = malloc((size_t)(n * K) * sizeof(double));
             knn_naive(Xall, n, d, K, idx1, dist1);
@@ -316,25 +335,32 @@ int main(int argc, char **argv)
             free(idx1); free(dist1);
         }
 
-        if (out && !write_knn(out, n, K, idx_all, dist_all))
+        if (out && !(do_comp && do_comm))
+            printf("not writing %s: mode %s gives wrong results\n", out, mode);
+        else if (out && !write_knn(out, n, K, idx_all, dist_all))
             printf("wrote %s\n", out);
         free(counts); free(displs); free(idx_all); free(dist_all);
     }
 
     free(X); free(Xall); free(cur); free(next); free(idx); free(dist);
+
+    // ---- Μνήμη: η κορυφή κάθε process, σε KB (Linux) ----
+    // Το rank 0 κρατάει στο τέλος όλα τα αποτελέσματα, άρα θέλει πάντα περισσότερη.
+    // Το τυπώνω χωριστά, και στα min/max των υπολοίπων δεν μετράει:
+    // στέλνει 0 στο max και LONG_MAX στο min.
     struct rusage ru;
     getrusage(RUSAGE_SELF, &ru);
-    long my_kb = ru.ru_maxrss;
-    long other_kb = (rank == 0) ? 0 : my_kb;   // το rank 0 δεν μετράει στα «υπόλοιπα»
-    long others_max, others_min;
-    long other_min_in = (rank == 0) ? LONG_MAX : my_kb;
-    MPI_Reduce(&other_kb,     &others_max, 1, MPI_LONG, MPI_MAX, 0, MPI_COMM_WORLD);
-    MPI_Reduce(&other_min_in, &others_min, 1, MPI_LONG, MPI_MIN, 0, MPI_COMM_WORLD);
+    long my_kb  = ru.ru_maxrss;
+    long for_max = (rank == 0) ? 0 : my_kb;
+    long for_min = (rank == 0) ? LONG_MAX : my_kb;
+    long max_kb, min_kb;
+    MPI_Reduce(&for_max, &max_kb, 1, MPI_LONG, MPI_MAX, 0, MPI_COMM_WORLD);
+    MPI_Reduce(&for_min, &min_kb, 1, MPI_LONG, MPI_MIN, 0, MPI_COMM_WORLD);
     if (rank == 0) {
-    printf("memory: rank 0 %.1f MB", my_kb / 1024.0);
-    if (p > 1)
-        printf(", others %.1f - %.1f MB", others_min / 1024.0, others_max / 1024.0);
-    printf("\n");
+        printf("memory: rank 0 %.1f MB", my_kb / 1024.0);
+        if (p > 1)   // με ένα process δεν υπάρχουν «υπόλοιπα»
+            printf(", other processes min %.1f MB, max %.1f MB", min_kb / 1024.0, max_kb / 1024.0);
+        printf("\n");
     }
     MPI_Finalize();
     return 0;
