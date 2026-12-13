@@ -1,8 +1,8 @@
 #!/bin/bash -l
 #SBATCH --job-name=hide_mnist
 #SBATCH --partition=rome
-#SBATCH --nodes=4
-#SBATCH --ntasks-per-node=16
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=32
 #SBATCH --cpus-per-task=2
 #SBATCH --mem-per-cpu=1G
 #SBATCH --time=00:10:00
