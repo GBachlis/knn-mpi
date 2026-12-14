@@ -58,6 +58,10 @@ void insert_topk(double *bd, int64_t *bi, int k, double dd, int64_t j)
 // ΠΡΟΣΟΧΗ: δεν βάζει INFINITY και δεν κάνει sqrt. Αυτά γίνονται μία φορά
 // πριν και μία φορά μετά, έξω από αυτήν, γιατί καλείται πολλές φορές
 // για τα ίδια queries με διαφορετικά C.
+// Χρόνος μέσα στο dgemm, αθροισμένος σε όλα τα tiles και βήματα.
+// Ό,τι μένει από το compute (νόρμες + inserts) είναι compute - t_gemm.
+static double t_gemm = 0;
+
 void knn_block(const double *Q, int64_t mq, int64_t qfirst,
                const double *C, int64_t mc, int64_t cfirst,
                int64_t d, int k, int64_t *idx, double *dist)
@@ -86,8 +90,10 @@ void knn_block(const double *Q, int64_t mq, int64_t qfirst,
     }
 
     // c. G = -2 * Q * C^T, άρα G[a*mc+b] = -2 * (q_a . c_b)
+    double tg = MPI_Wtime();
     cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
                 mq, mc, d, -2.0, Q, d, C, d, 0.0, G, mc);
+    t_gemm += MPI_Wtime() - tg;
 
     // d. τετράγωνα αποστάσεων και ενημέρωση των k καλύτερων
     for (int64_t a = 0; a < mq; a++) {
@@ -304,6 +310,11 @@ int main(int argc, char **argv)
     MPI_Reduce(&t_total, &t_max,    1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     MPI_Reduce(&t_comp,  &comp_max, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     MPI_Reduce(&t_comm,  &comm_max, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    // Κάθε rank βγάζει πρώτα το δικό του rest και μετά παίρνουμε max χωριστά,
+    // γιατί το max του gemm και το max του compute μπορεί να είναι από άλλο rank.
+    double t_rest = t_comp - t_gemm, gemm_max, rest_max;
+    MPI_Reduce(&t_gemm, &gemm_max, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+    MPI_Reduce(&t_rest, &rest_max, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
 
     if (rank == 0) {
         const char *job  = getenv("SLURM_JOB_ID");
@@ -312,6 +323,8 @@ int main(int argc, char **argv)
                argv[1], (long long)n, (long long)d, p, K, B, mode);
         printf("total %.3f s (compute max %.3f s, waiting in Waitall max %.3f s)\n",
                t_max, comp_max, comm_max);
+        printf("gemm max %.3f s, rest of compute (norms + inserts) max %.3f s\n",
+               gemm_max, rest_max);
         printf("job %s step %s\n", job ? job : "-", step ? step : "-");
         if (provided < MPI_THREAD_MULTIPLE)
             printf("note: MPI gave thread level %d, not MPI_THREAD_MULTIPLE\n", provided);

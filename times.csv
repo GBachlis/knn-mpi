@@ -64,3 +64,15 @@ job,step,data,part,p,thread,total,B,variant
 2824981,0,personal,1,16,1,90.036,256,overlap
 2824982,0,personal,1,32,1,45.590,256,overlap
 2824983,0,personal,1,64,1,24.460,256,overlap
+2827480,0,mnist,1,64,1,4.890,256,overlap
+2827480,1,mnist,2,64,1,2.737,256,overlap
+2827480,2,personal,1,64,1,25.980,256,overlap
+2827480,3,personal,2,64,1,15.784,256,overlap
+2827480,4,sift1m,1,64,1,166.514,256,overlap
+2827480,5,sift1m,2,64,1,90.227,256,overlap
+2827485,0,personal,2,8,1,126.235,256,overlap
+2827486,0,personal,2,16,1,62.978,256,overlap
+2827487,0,personal,2,32,1,30.838,256,overlap
+2827488,0,personal,2,64,1,15.814,256,overlap
+2827500,0,mnist,1,128,0,4.147,256,overlap
+2827500,1,mnist,2,128,0,2.258,256,overlap
