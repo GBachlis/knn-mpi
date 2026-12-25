@@ -248,6 +248,21 @@ static void compute_step(const double *X, int64_t m, int64_t first,
         }
     }
 }
+
+static void compute_step0(const double *X, int64_t m, int64_t first,
+                          const double *cur, int64_t mc, int64_t cfirst,
+                          int64_t d, list_t *L)
+{
+    for (int64_t qf = 0; qf < m; qf += B) {
+        int64_t mq2 = (qf + B <= m) ? B : m - qf;
+        for (int64_t cf = qf; cf < mc; cf += B) {
+            int64_t mc2 = (cf + B <= mc) ? B : mc - cf;
+            knn_block(&X[qf * d], mq2, first + qf,
+                      &cur[cf * d], mc2, cfirst + cf,
+                      d, L, cf != qf);
+        }
+    }
+}
  
 int main(int argc, char **argv)
 {
@@ -372,9 +387,9 @@ int main(int argc, char **argv)
         if (do_comp) {   // στο compute το cur είναι πάντα τα δικά μου σημεία, αλλά με το mc
                          // του owner, ώστε η δουλειά να είναι ίδια με το both
             if (s == 0)
-                // Το δικό μου block με τον εαυτό του, both = 0: κάθε ζεύγος (a, b)
-                // μπαίνει στη λίστα του a (γραμμή a) και στη λίστα του b (γραμμή b).
-                compute_step(X, m, first, cur, mc, cfirst, d, L, 0);
+                // Το δικό μου block με τον εαυτό του, μόνο το πάνω τρίγωνο των tiles:
+		// διαγώνια tiles ολόκληρα με both = 0, tiles από πάνω μία φορά με both = 1.
+                compute_step0(X, m, first, cur, mc, cfirst, d, L);
             else if (p % 2 == 0 && s == last) {
                 // Βήμα p/2 με άρτιο p: το rank r (< p/2) και το r + p/2 έχουν το καθένα
                 // τα σημεία του άλλου. Ας πούμε A τα σημεία του μικρότερου rank.
