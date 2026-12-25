@@ -107,3 +107,4 @@ job,step,data,part,p,thread,total,B,variant
 2833781,12,personal,1,64,1,27.003,256,overlap
 2833781,13,personal,2,64,1,15.899,256,overlap-tri
 2833781,14,personal,3,64,1,15.019,256,overlap-tri
+2833809,0,gist1m,3,64,1,576.892,256,overlap-tri
