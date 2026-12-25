@@ -1,0 +1,8 @@
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 128, k = 10, B = 256, mode = both
+total 4.185 s (compute max 3.762 s, waiting in Waitall max 1.818 s)
+job 2827496 step 0
+memory: rank 0 109.7 MB, other processes min 97.1 MB, max 102.7 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 128, k = 10, B = 256, mode = both
+total 2.346 s (ring 2.214 s, reduce_scatter 0.088 s, compute max 2.040 s, waiting in Waitall max 0.893 s)
+job 2827496 step 1
+memory: rank 0 110.3 MB, other processes min 99.6 MB, max 113.3 MB

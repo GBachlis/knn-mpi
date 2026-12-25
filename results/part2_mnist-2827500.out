@@ -1,0 +1,11 @@
+job 2827500 on cn[38,43-44]
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 128, k = 10, B = 256, mode = both
+total 4.147 s (compute max 3.753 s, waiting in Waitall max 1.777 s)
+gemm max 2.976 s, rest of compute (norms + inserts) max 0.776 s
+job 2827500 step 0
+memory: rank 0 109.7 MB, other processes min 97.2 MB, max 102.3 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 128, k = 10, B = 256, mode = both
+total 2.258 s (ring 2.135 s, reduce_scatter 0.089 s, compute max 1.925 s, waiting in Waitall max 0.836 s)
+gemm max 1.447 s, rest of compute (norms + inserts) max 0.484 s
+job 2827500 step 1
+memory: rank 0 110.3 MB, other processes min 99.6 MB, max 113.3 MB

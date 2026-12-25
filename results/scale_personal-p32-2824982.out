@@ -1,0 +1,10 @@
+job 2824982 on cn38, ntasks 32
+personal: n = 524288, d = 64, p = 32, k = 10, B = 256, mode = both
+total 45.590 s (compute max 45.552 s, waiting in Waitall max 0.000 s)
+job 2824982 step 0
+memory: rank 0 247.0 MB, other processes min 163.1 MB, max 165.3 MB
+JobID          NTasks   NNodes  AllocCPUS    Elapsed      State 
+------------ -------- -------- ---------- ---------- ---------- 
+2824982                      1         64   00:00:53    RUNNING 
+2824982.bat+        1        1         64   00:00:53    RUNNING 
+2824982.0          32        1         64   00:00:49  COMPLETED 

@@ -1,0 +1,25 @@
+job 2824977 on cn34
+personal: n = 524288, d = 64, p = 64, k = 10
+total 24.698 s (compute max 24.547 s, communication max 2.159 s)
+job 2824977 step 0
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 27.312 s (compute max 27.215 s, waiting in Waitall max 1.649 s)
+job 2824977 step 1
+wrote /scratch/g/gbachl/knn-personal-2824977.mat
+memory: rank 0 252.8 MB, other processes min 84.8 MB, max 88.9 MB
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 24.730 s (compute max 24.612 s, waiting in Waitall max 2.346 s)
+job 2824977 step 2
+memory: rank 0 169.8 MB, other processes min 84.2 MB, max 88.1 MB
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = both
+total 15.798 s (compute max 15.542 s, waiting in Waitall max 0.947 s)
+job 2824977 step 3
+memory: rank 0 168.6 MB, other processes min 84.0 MB, max 86.3 MB
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2824977                      128   00:02:02               RUNNING 
+2824977.bat+        1        128   00:02:02               RUNNING 
+2824977.0          64        128   00:00:30      3076K  COMPLETED 
+2824977.1          64        128   00:00:32     91084K  COMPLETED 
+2824977.2          64        128   00:00:29      3076K  COMPLETED 
+2824977.3         128        128   00:00:24      3472K  COMPLETED 

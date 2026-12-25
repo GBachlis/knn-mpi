@@ -1,0 +1,41 @@
+job 2833684 on cn8
+=== p = 1
+random: n = 3001, d = 50, p = 1, k = 10, B = 256, mode = both
+total 0.131 s (ring 0.127 s, lists back + merge 0.004 s, compute max 0.126 s, waiting max 0.000 s)
+gemm max 0.106 s, rest of compute (norms + inserts + merges) max 0.019 s
+job 2833684 step 0
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 98.6 MB
+=== p = 2
+random: n = 3001, d = 50, p = 2, k = 10, B = 256, mode = both
+total 0.024 s (ring 0.024 s, lists back + merge 0.001 s, compute max 0.022 s, waiting max 0.001 s)
+gemm max 0.011 s, rest of compute (norms + inserts + merges) max 0.011 s
+job 2833684 step 1
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 100.2 MB, other processes min 98.4 MB, max 98.4 MB
+=== p = 3
+random: n = 3001, d = 50, p = 3, k = 10, B = 256, mode = both
+total 0.017 s (ring 0.016 s, lists back + merge 0.000 s, compute max 0.015 s, waiting max 0.000 s)
+gemm max 0.008 s, rest of compute (norms + inserts + merges) max 0.008 s
+job 2833684 step 2
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 98.9 MB, other processes min 97.3 MB, max 97.3 MB
+=== p = 4
+random: n = 3001, d = 50, p = 4, k = 10, B = 256, mode = both
+total 0.015 s (ring 0.014 s, lists back + merge 0.001 s, compute max 0.013 s, waiting max 0.000 s)
+gemm max 0.006 s, rest of compute (norms + inserts + merges) max 0.007 s
+job 2833684 step 3
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 98.9 MB, other processes min 96.7 MB, max 97.4 MB
+=== p = 5
+random: n = 3001, d = 50, p = 5, k = 10, B = 256, mode = both
+total 0.012 s (ring 0.012 s, lists back + merge 0.000 s, compute max 0.011 s, waiting max 0.000 s)
+gemm max 0.005 s, rest of compute (norms + inserts + merges) max 0.006 s
+job 2833684 step 4
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 98.8 MB, other processes min 97.1 MB, max 97.4 MB

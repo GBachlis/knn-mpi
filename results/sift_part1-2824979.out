@@ -1,0 +1,10 @@
+job 2824979 on cn34
+/mnt/apps/share/pds-data/sift1m.mat: n = 1000000, d = 128, p = 64, k = 10, B = 256, mode = both
+total 161.971 s (compute max 161.877 s, waiting in Waitall max 0.778 s)
+job 2824979 step 0
+memory: rank 0 282.6 MB, other processes min 125.3 MB, max 128.8 MB
+JobID          NTasks   NNodes  AllocCPUS    Elapsed      State 
+------------ -------- -------- ---------- ---------- ---------- 
+2824979                      1        128   00:02:50    RUNNING 
+2824979.bat+        1        1        128   00:02:50    RUNNING 
+2824979.0          64        1        128   00:02:47  COMPLETED 

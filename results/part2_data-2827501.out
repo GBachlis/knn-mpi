@@ -1,0 +1,48 @@
+job 2827501 on cn[38,43-44]
+=== mnist part1
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = both
+total 4.826 s (compute max 4.783 s, waiting in Waitall max 0.948 s)
+gemm max 4.011 s, rest of compute (norms + inserts) max 0.784 s
+job 2827501 step 0
+memory: rank 0 116.9 MB, other processes min 105.0 MB, max 109.0 MB
+=== mnist part2
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = both
+total 2.603 s (ring 2.547 s, reduce_scatter 0.044 s, compute max 2.533 s, waiting in Waitall max 0.500 s)
+gemm max 2.037 s, rest of compute (norms + inserts) max 0.511 s
+job 2827501 step 1
+memory: rank 0 117.8 MB, other processes min 115.1 MB, max 120.7 MB
+=== personal part1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 25.659 s (compute max 25.620 s, waiting in Waitall max 5.115 s)
+gemm max 18.595 s, rest of compute (norms + inserts) max 7.043 s
+job 2827501 step 2
+memory: rank 0 174.2 MB, other processes min 93.0 MB, max 97.2 MB
+=== personal part2
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 16.137 s (ring 15.880 s, reduce_scatter 0.236 s, compute max 15.869 s, waiting in Waitall max 2.425 s)
+gemm max 9.207 s, rest of compute (norms + inserts) max 6.685 s
+job 2827501 step 3
+wrote /scratch/g/gbachl/knn-personal-part2-2827501.mat
+memory: rank 0 258.3 MB, other processes min 174.8 MB, max 179.3 MB
+=== sift1m part1
+/mnt/apps/share/pds-data/sift1m.mat: n = 1000000, d = 128, p = 64, k = 10, B = 256, mode = both
+total 160.989 s (compute max 160.916 s, waiting in Waitall max 32.166 s)
+gemm max 126.155 s, rest of compute (norms + inserts) max 38.447 s
+job 2827501 step 4
+memory: rank 0 286.7 MB, other processes min 133.5 MB, max 139.4 MB
+=== sift1m part2
+/mnt/apps/share/pds-data/sift1m.mat: n = 1000000, d = 128, p = 64, k = 10, B = 256, mode = both
+total 91.484 s (ring 90.959 s, reduce_scatter 0.462 s, compute max 90.930 s, waiting in Waitall max 13.974 s)
+gemm max 62.392 s, rest of compute (norms + inserts) max 28.806 s
+job 2827501 step 5
+memory: rank 0 289.1 MB, other processes min 287.9 MB, max 293.7 MB
+JobID          NTasks   NNodes  AllocCPUS    Elapsed      State 
+------------ -------- -------- ---------- ---------- ---------- 
+2827501                      3        128   00:05:23    RUNNING 
+2827501.bat+        1        1         14   00:05:23    RUNNING 
+2827501.0          64        3        128   00:00:08  COMPLETED 
+2827501.1          64        3        128   00:00:05  COMPLETED 
+2827501.2          64        3        128   00:00:28  COMPLETED 
+2827501.3          64        3        128   00:00:19  COMPLETED 
+2827501.4          64        3        128   00:02:44  COMPLETED 
+2827501.5          64        3        128   00:01:35  COMPLETED 

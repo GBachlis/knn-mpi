@@ -1,0 +1,40 @@
+random: n = 2000, d = 20, p = 1, k = 10
+total 0.031 s (compute max 0.031 s, communication max 0.000 s)
+job 2823912 step 0
+vs naive: max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 2000, d = 20, p = 3, k = 10
+total 0.013 s (compute max 0.012 s, communication max 0.002 s)
+job 2823912 step 1
+vs naive: max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 2000, d = 20, p = 4, k = 10
+total 0.008 s (compute max 0.008 s, communication max 0.000 s)
+job 2823912 step 2
+vs naive: max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 3001, d = 50, p = 3, k = 10
+total 0.030 s (compute max 0.029 s, communication max 0.003 s)
+job 2823912 step 3
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 2000, d = 20, p = 1, k = 10
+total 0.030 s (compute max 0.029 s, waiting in Waitall max 0.000 s)
+job 2823912 step 4
+vs naive: max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 2000, d = 20, p = 3, k = 10
+total 0.011 s (compute max 0.011 s, waiting in Waitall max 0.000 s)
+job 2823912 step 5
+vs naive: max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 2000, d = 20, p = 4, k = 10
+total 0.008 s (compute max 0.008 s, waiting in Waitall max 0.000 s)
+job 2823912 step 6
+vs naive: max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK
+random: n = 3001, d = 50, p = 3, k = 10
+total 0.028 s (compute max 0.026 s, waiting in Waitall max 0.001 s)
+job 2823912 step 7
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ
+Checks: OK

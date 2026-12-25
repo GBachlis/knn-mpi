@@ -1,0 +1,110 @@
+job 2833781 on cn39
+=== run 1 part1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 27.141 s (compute max 27.104 s, waiting in Waitall max 1.685 s)
+gemm max 18.749 s, rest of compute (norms + inserts) max 8.700 s
+job 2833781 step 0
+memory: rank 0 124.7 MB, other processes min 43.4 MB, max 45.7 MB
+=== run 1 part2
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.916 s (ring 15.566 s, reduce_scatter 0.319 s, compute max 15.556 s, waiting in Waitall max 0.001 s)
+gemm max 9.034 s, rest of compute (norms + inserts) max 6.556 s
+job 2833781 step 1
+memory: rank 0 128.1 MB, other processes min 124.1 MB, max 128.3 MB
+=== run 1 part3
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.107 s (ring 15.088 s, lists back + merge 0.154 s, compute max 15.067 s, waiting max 0.040 s)
+gemm max 9.135 s, rest of compute (norms + inserts + merges) max 5.938 s
+job 2833781 step 2
+memory: rank 0 132.6 MB, other processes min 48.1 MB, max 52.1 MB
+=== run 2 part1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 27.027 s (compute max 26.990 s, waiting in Waitall max 1.502 s)
+gemm max 18.813 s, rest of compute (norms + inserts) max 8.716 s
+job 2833781 step 3
+memory: rank 0 125.6 MB, other processes min 43.1 MB, max 46.3 MB
+=== run 2 part2
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.911 s (ring 15.561 s, reduce_scatter 0.320 s, compute max 15.552 s, waiting in Waitall max 0.001 s)
+gemm max 9.034 s, rest of compute (norms + inserts) max 6.556 s
+job 2833781 step 4
+memory: rank 0 129.4 MB, other processes min 124.1 MB, max 132.4 MB
+=== run 2 part3
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.020 s (ring 15.001 s, lists back + merge 0.121 s, compute max 14.990 s, waiting max 0.069 s)
+gemm max 9.150 s, rest of compute (norms + inserts + merges) max 5.878 s
+job 2833781 step 5
+memory: rank 0 133.3 MB, other processes min 49.3 MB, max 52.5 MB
+=== run 3 part1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 27.044 s (compute max 27.007 s, waiting in Waitall max 1.608 s)
+gemm max 18.745 s, rest of compute (norms + inserts) max 8.708 s
+job 2833781 step 6
+memory: rank 0 125.6 MB, other processes min 43.2 MB, max 46.8 MB
+=== run 3 part2
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.936 s (ring 15.585 s, reduce_scatter 0.321 s, compute max 15.576 s, waiting in Waitall max 0.001 s)
+gemm max 9.040 s, rest of compute (norms + inserts) max 6.569 s
+job 2833781 step 7
+memory: rank 0 128.6 MB, other processes min 124.1 MB, max 130.7 MB
+=== run 3 part3
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.005 s (ring 14.981 s, lists back + merge 0.126 s, compute max 14.969 s, waiting max 0.064 s)
+gemm max 9.137 s, rest of compute (norms + inserts + merges) max 5.881 s
+job 2833781 step 8
+memory: rank 0 131.7 MB, other processes min 49.2 MB, max 52.2 MB
+=== run 4 part1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 26.940 s (compute max 26.902 s, waiting in Waitall max 1.534 s)
+gemm max 18.740 s, rest of compute (norms + inserts) max 8.721 s
+job 2833781 step 9
+memory: rank 0 126.4 MB, other processes min 42.8 MB, max 45.5 MB
+=== run 4 part2
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.906 s (ring 15.552 s, reduce_scatter 0.321 s, compute max 15.542 s, waiting in Waitall max 0.001 s)
+gemm max 9.026 s, rest of compute (norms + inserts) max 6.558 s
+job 2833781 step 10
+memory: rank 0 134.5 MB, other processes min 124.1 MB, max 136.4 MB
+=== run 4 part3
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.034 s (ring 15.001 s, lists back + merge 0.114 s, compute max 14.981 s, waiting max 0.053 s)
+gemm max 9.127 s, rest of compute (norms + inserts + merges) max 5.879 s
+job 2833781 step 11
+memory: rank 0 131.9 MB, other processes min 48.7 MB, max 52.4 MB
+=== run 5 part1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 27.003 s (compute max 26.967 s, waiting in Waitall max 1.547 s)
+gemm max 18.737 s, rest of compute (norms + inserts) max 8.701 s
+job 2833781 step 12
+memory: rank 0 124.7 MB, other processes min 42.6 MB, max 46.8 MB
+=== run 5 part2
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.899 s (ring 15.551 s, reduce_scatter 0.318 s, compute max 15.542 s, waiting in Waitall max 0.013 s)
+gemm max 9.019 s, rest of compute (norms + inserts) max 6.555 s
+job 2833781 step 13
+memory: rank 0 129.4 MB, other processes min 123.1 MB, max 132.2 MB
+=== run 5 part3
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.019 s (ring 15.000 s, lists back + merge 0.133 s, compute max 14.974 s, waiting max 0.068 s)
+gemm max 9.140 s, rest of compute (norms + inserts + merges) max 5.886 s
+job 2833781 step 14
+memory: rank 0 132.7 MB, other processes min 48.4 MB, max 52.8 MB
+JobID          NTasks   NNodes  AllocCPUS    Elapsed      State 
+------------ -------- -------- ---------- ---------- ---------- 
+2833781                      1        128   00:05:55    RUNNING 
+2833781.bat+        1        1        128   00:05:55    RUNNING 
+2833781.0          64        1        128   00:00:31  COMPLETED 
+2833781.1          64        1        128   00:00:21  COMPLETED 
+2833781.2          64        1        128   00:00:19  COMPLETED 
+2833781.3          64        1        128   00:00:31  COMPLETED 
+2833781.4          64        1        128   00:00:20  COMPLETED 
+2833781.5          64        1        128   00:00:19  COMPLETED 
+2833781.6          64        1        128   00:00:31  COMPLETED 
+2833781.7          64        1        128   00:00:20  COMPLETED 
+2833781.8          64        1        128   00:00:19  COMPLETED 
+2833781.9          64        1        128   00:00:31  COMPLETED 
+2833781.10         64        1        128   00:00:20  COMPLETED 
+2833781.11         64        1        128   00:00:19  COMPLETED 
+2833781.12         64        1        128   00:00:31  COMPLETED 
+2833781.13         64        1        128   00:00:20  COMPLETED 
+2833781.14         64        1        128   00:00:19  COMPLETED 

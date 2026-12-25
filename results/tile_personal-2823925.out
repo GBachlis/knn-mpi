@@ -1,0 +1,21 @@
+job 2823925 on cn[40-41]
+personal: n = 524288, d = 64, p = 64, k = 10, B = 1024
+total 31.884 s (compute max 31.721 s, waiting in Waitall max 6.621 s)
+job 2823925 step 0
+personal: n = 524288, d = 64, p = 128, k = 10, B = 1024
+total 56.751 s (compute max 56.605 s, waiting in Waitall max 42.879 s)
+job 2823925 step 1
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256
+total 24.642 s (compute max 24.287 s, waiting in Waitall max 2.656 s)
+job 2823925 step 2
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256
+total 15.468 s (compute max 15.220 s, waiting in Waitall max 3.646 s)
+job 2823925 step 3
+JobID          NTasks  AllocCPUS    Elapsed     MaxRSS      State 
+------------ -------- ---------- ---------- ---------- ---------- 
+2823925                      128   00:02:26               RUNNING 
+2823925.bat+        1         68   00:02:26               RUNNING 
+2823925.0          64        128   00:00:35    107564K  COMPLETED 
+2823925.1         128        128   00:01:01    136688K  COMPLETED 
+2823925.2          64        128   00:00:27      3076K  COMPLETED 
+2823925.3         128        128   00:00:20      3080K  COMPLETED 

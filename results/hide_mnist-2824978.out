@@ -1,0 +1,45 @@
+job 2824978 on cn[34,38]
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = both
+total 4.812 s (compute max 4.748 s, waiting in Waitall max 0.490 s)
+job 2824978 step 0
+memory: rank 0 119.7 MB, other processes min 105.8 MB, max 109.8 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = both
+total 4.505 s (compute max 4.217 s, waiting in Waitall max 0.563 s)
+job 2824978 step 1
+memory: rank 0 120.3 MB, other processes min 104.8 MB, max 109.2 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = compute
+total 4.148 s (compute max 4.108 s, waiting in Waitall max 0.000 s)
+job 2824978 step 2
+memory: rank 0 112.6 MB, other processes min 99.1 MB, max 102.6 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = compute
+total 4.756 s (compute max 4.712 s, waiting in Waitall max 0.000 s)
+job 2824978 step 3
+memory: rank 0 112.8 MB, other processes min 99.2 MB, max 103.0 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = comm
+total 1.054 s (compute max 0.000 s, waiting in Waitall max 1.016 s)
+job 2824978 step 4
+memory: rank 0 117.5 MB, other processes min 102.9 MB, max 106.2 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10, B = 256, mode = comm
+total 1.060 s (compute max 0.000 s, waiting in Waitall max 1.025 s)
+job 2824978 step 5
+memory: rank 0 118.1 MB, other processes min 102.6 MB, max 106.0 MB
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 64, k = 10
+total 4.628 s (compute max 4.232 s, communication max 0.763 s)
+job 2824978 step 6
+srun: warning: can't honor --ntasks-per-node set to 32 which doesn't match the requested tasks 128 with the maximum number of requested nodes 2. Ignoring --ntasks-per-node.
+/mnt/apps/share/pds-data/mnist.mat: n = 70000, d = 784, p = 128, k = 10, B = 256, mode = both
+total 4.037 s (compute max 3.659 s, waiting in Waitall max 1.628 s)
+job 2824978 step 7
+memory: rank 0 112.6 MB, other processes min 89.7 MB, max 102.3 MB
+JobID          NTasks   NNodes  AllocCPUS    Elapsed      State 
+------------ -------- -------- ---------- ---------- ---------- 
+2824978                      2        128   00:00:57    RUNNING 
+2824978.bat+        1        1         64   00:00:57    RUNNING 
+2824978.0          64        2        128   00:00:07  COMPLETED 
+2824978.1          64        2        128   00:00:07  COMPLETED 
+2824978.2          64        2        128   00:00:07  COMPLETED 
+2824978.3          64        2        128   00:00:07  COMPLETED 
+2824978.4          64        2        128   00:00:04  COMPLETED 
+2824978.5          64        2        128   00:00:04  COMPLETED 
+2824978.6          64        2        128   00:00:07  COMPLETED 
+2824978.7         128        2        128   00:00:09  COMPLETED 

@@ -1,0 +1,38 @@
+job 2827475 on cn[10-12]
+=== p = 1
+srun: warning: can't run 1 processes on 3 nodes, setting nnodes to 1
+random: n = 3001, d = 50, p = 1, k = 10, B = 256, mode = both
+total 0.066 s (ring 0.065 s, reduce_scatter 0.001 s, compute max 0.064 s, waiting in Waitall max 0.000 s)
+job 2827475 step 0
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 97.4 MB
+=== p = 2
+srun: warning: can't run 2 processes on 3 nodes, setting nnodes to 2
+random: n = 3001, d = 50, p = 2, k = 10, B = 256, mode = both
+total 0.031 s (ring 0.030 s, reduce_scatter 0.001 s, compute max 0.029 s, waiting in Waitall max 0.001 s)
+job 2827475 step 1
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 107.2 MB, other processes min 107.3 MB, max 107.3 MB
+=== p = 3
+random: n = 3001, d = 50, p = 3, k = 10, B = 256, mode = both
+total 0.020 s (ring 0.019 s, reduce_scatter 0.001 s, compute max 0.018 s, waiting in Waitall max 0.000 s)
+job 2827475 step 2
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 106.7 MB, other processes min 106.7 MB, max 106.8 MB
+=== p = 4
+random: n = 3001, d = 50, p = 4, k = 10, B = 256, mode = both
+total 0.016 s (ring 0.015 s, reduce_scatter 0.001 s, compute max 0.014 s, waiting in Waitall max 0.000 s)
+job 2827475 step 3
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 106.4 MB, other processes min 106.3 MB, max 108.5 MB
+=== p = 5
+random: n = 3001, d = 50, p = 5, k = 10, B = 256, mode = both
+total 0.014 s (ring 0.013 s, reduce_scatter 0.001 s, compute max 0.012 s, waiting in Waitall max 0.000 s)
+job 2827475 step 4
+vs naive: max |dist1 - dist2| = 7.550e-15, 0 distances over 1e-9, 0 indices differ, 0 duplicate neighbors
+Checks: OK
+memory: rank 0 106.4 MB, other processes min 97.5 MB, max 108.8 MB

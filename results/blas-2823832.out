@@ -1,0 +1,12 @@
+n = 2000, d = 20, k = 10
+Test 1 (one block)  : max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+Test 2 (blocks of 700): max |dist1 - dist2| = 4.663e-15, 0 distances over 1e-9, 0 indices differ
+
+Times: naive 0.076 s, BLAS one block 0.032 s, BLAS blocks 0.025 s
+Checks: OK
+n = 4000, d = 784, k = 10
+Test 1 (one block)  : max |dist1 - dist2| = 5.862e-14, 0 distances over 1e-9, 0 indices differ
+Test 2 (blocks of 700): max |dist1 - dist2| = 5.862e-14, 0 distances over 1e-9, 0 indices differ
+
+Times: naive 16.596 s, BLAS one block 0.833 s, BLAS blocks 0.877 s
+Checks: OK

@@ -1,0 +1,10 @@
+job 2827486 on cn43, ntasks 16
+personal: n = 524288, d = 64, p = 16, k = 10, B = 256, mode = both
+total 62.978 s (ring 62.759 s, reduce_scatter 0.186 s, compute max 62.718 s, waiting in Waitall max 0.014 s)
+job 2827486 step 0
+memory: rank 0 271.5 MB, other processes min 267.9 MB, max 269.6 MB
+JobID          NTasks   NNodes  AllocCPUS    Elapsed      State 
+------------ -------- -------- ---------- ---------- ---------- 
+2827486                      1         32   00:01:09    RUNNING 
+2827486.bat+        1        1         32   00:01:09    RUNNING 
+2827486.0          16        1         32   00:01:05  COMPLETED 
