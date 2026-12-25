@@ -1,0 +1,13 @@
+2833695,0,mnist,1,64,1,4.825,256,overlap
+2833695,1,mnist,2,64,1,2.608,256,overlap
+2833695,2,mnist,3,64,1,2.572,256,overlap
+2833695,3,personal,1,64,1,27.026,256,overlap
+2833695,4,personal,2,64,1,15.903,256,overlap
+2833695,5,personal,3,64,1,14.984,256,overlap
+2833695,6,sift1m,1,64,1,165.199,256,overlap
+2833695,7,sift1m,2,64,1,89.921,256,overlap
+2833695,8,sift1m,3,64,1,87.475,256,overlap
+2833726,0,personal,3,8,1,97.877,256,overlap
+2833727,0,personal,3,16,1,51.023,256,overlap
+2833728,0,personal,3,32,1,29.584,256,overlap
+2833729,0,personal,3,64,1,15.030,256,overlap
