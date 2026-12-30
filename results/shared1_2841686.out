@@ -1,0 +1,36 @@
+job 2841686 on cn48
+=== run 1 06:30:06
+cn48 121/7/0/128
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.890 s (ring 15.857 s, lists back + merge 0.202 s, compute max 15.652 s, waiting max 0.653 s)
+gemm max 9.532 s, rest of compute (norms + inserts + merges) max 6.119 s
+job 2841686 step 0
+memory: rank 0 132.0 MB, other processes min 49.2 MB, max 52.0 MB
+=== run 2 06:30:27
+cn48 121/7/0/128
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.959 s (ring 15.941 s, lists back + merge 0.089 s, compute max 15.718 s, waiting max 0.440 s)
+gemm max 9.511 s, rest of compute (norms + inserts + merges) max 6.210 s
+job 2841686 step 1
+memory: rank 0 132.0 MB, other processes min 50.1 MB, max 52.4 MB
+=== run 3 06:30:47
+cn48 121/7/0/128
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.730 s (ring 15.708 s, lists back + merge 0.075 s, compute max 15.529 s, waiting max 0.455 s)
+gemm max 9.417 s, rest of compute (norms + inserts + merges) max 6.150 s
+job 2841686 step 2
+memory: rank 0 132.0 MB, other processes min 49.9 MB, max 52.8 MB
+=== run 4 06:31:06
+cn48 121/7/0/128
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.669 s (ring 15.647 s, lists back + merge 0.105 s, compute max 15.457 s, waiting max 0.440 s)
+gemm max 9.190 s, rest of compute (norms + inserts + merges) max 6.336 s
+job 2841686 step 3
+memory: rank 0 132.0 MB, other processes min 49.8 MB, max 53.8 MB
+=== run 5 06:31:26
+cn48 121/7/0/128
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 15.890 s (ring 15.871 s, lists back + merge 0.178 s, compute max 15.655 s, waiting max 0.564 s)
+gemm max 9.498 s, rest of compute (norms + inserts + merges) max 6.156 s
+job 2841686 step 4
+memory: rank 0 132.0 MB, other processes min 49.8 MB, max 53.0 MB

@@ -1,0 +1,163 @@
+job 2834908 on cn43
+=== run 1 p=64 c=2 thread=1 mode=compute
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = compute
+total 26.513 s (compute max 26.476 s, waiting in Waitall max 0.000 s)
+gemm max 18.398 s, rest of compute (norms + inserts) max 8.570 s
+job 2834908 step 0
+memory: rank 0 120.5 MB, other processes min 35.7 MB, max 39.1 MB
+=== run 1 p=64 c=2 thread=1 mode=comm
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = comm
+total 1.005 s (compute max 0.000 s, waiting in Waitall max 0.985 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 1
+memory: rank 0 122.5 MB, other processes min 39.1 MB, max 42.8 MB
+=== run 1 p=64 c=2 thread=1 mode=both
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 27.080 s (compute max 27.043 s, waiting in Waitall max 1.742 s)
+gemm max 18.605 s, rest of compute (norms + inserts) max 8.716 s
+job 2834908 step 2
+memory: rank 0 125.7 MB, other processes min 42.6 MB, max 46.3 MB
+=== run 1 p=64 c=2 thread=0 mode=compute
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = compute
+total 22.593 s (compute max 22.572 s, waiting in Waitall max 0.000 s)
+gemm max 16.450 s, rest of compute (norms + inserts) max 6.145 s
+job 2834908 step 3
+memory: rank 0 117.8 MB, other processes min 36.5 MB, max 40.3 MB
+=== run 1 p=64 c=2 thread=0 mode=comm
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = comm
+total 0.990 s (compute max 0.000 s, waiting in Waitall max 0.970 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 4
+memory: rank 0 124.1 MB, other processes min 40.1 MB, max 43.8 MB
+=== run 1 p=64 c=2 thread=0 mode=both
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 24.802 s (compute max 24.637 s, waiting in Waitall max 2.528 s)
+gemm max 16.938 s, rest of compute (norms + inserts) max 7.699 s
+job 2834908 step 5
+memory: rank 0 125.5 MB, other processes min 42.0 MB, max 47.2 MB
+=== run 1 p=128 c=1 thread=0 mode=compute
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = compute
+total 15.765 s (compute max 15.744 s, waiting in Waitall max 0.000 s)
+gemm max 11.558 s, rest of compute (norms + inserts) max 4.865 s
+job 2834908 step 6
+memory: rank 0 169.0 MB, other processes min 36.6 MB, max 39.0 MB
+=== run 1 p=128 c=1 thread=0 mode=comm
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = comm
+total 1.755 s (compute max 0.000 s, waiting in Waitall max 1.731 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 7
+memory: rank 0 178.1 MB, other processes min 37.0 MB, max 58.0 MB
+=== run 1 p=128 c=1 thread=0 mode=both
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = both
+total 16.088 s (compute max 15.795 s, waiting in Waitall max 1.277 s)
+gemm max 11.565 s, rest of compute (norms + inserts) max 4.959 s
+job 2834908 step 8
+memory: rank 0 172.0 MB, other processes min 39.8 MB, max 43.8 MB
+=== run 2 p=64 c=2 thread=1 mode=compute
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = compute
+total 26.610 s (compute max 26.574 s, waiting in Waitall max 0.000 s)
+gemm max 18.392 s, rest of compute (norms + inserts) max 8.541 s
+job 2834908 step 9
+memory: rank 0 120.4 MB, other processes min 35.6 MB, max 39.4 MB
+=== run 2 p=64 c=2 thread=1 mode=comm
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = comm
+total 0.997 s (compute max 0.000 s, waiting in Waitall max 0.975 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 10
+memory: rank 0 123.5 MB, other processes min 39.2 MB, max 43.0 MB
+=== run 2 p=64 c=2 thread=1 mode=both
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 26.887 s (compute max 26.848 s, waiting in Waitall max 1.434 s)
+gemm max 18.664 s, rest of compute (norms + inserts) max 8.711 s
+job 2834908 step 11
+memory: rank 0 125.3 MB, other processes min 42.6 MB, max 45.5 MB
+=== run 2 p=64 c=2 thread=0 mode=compute
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = compute
+total 24.658 s (compute max 24.619 s, waiting in Waitall max 0.000 s)
+gemm max 17.043 s, rest of compute (norms + inserts) max 7.576 s
+job 2834908 step 12
+memory: rank 0 118.7 MB, other processes min 36.4 MB, max 40.3 MB
+=== run 2 p=64 c=2 thread=0 mode=comm
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = comm
+total 0.987 s (compute max 0.000 s, waiting in Waitall max 0.966 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 13
+memory: rank 0 124.0 MB, other processes min 40.2 MB, max 43.6 MB
+=== run 2 p=64 c=2 thread=0 mode=both
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 24.637 s (compute max 24.473 s, waiting in Waitall max 2.427 s)
+gemm max 16.806 s, rest of compute (norms + inserts) max 7.667 s
+job 2834908 step 14
+memory: rank 0 125.5 MB, other processes min 43.1 MB, max 46.2 MB
+=== run 2 p=128 c=1 thread=0 mode=compute
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = compute
+total 15.828 s (compute max 15.808 s, waiting in Waitall max 0.000 s)
+gemm max 11.628 s, rest of compute (norms + inserts) max 4.871 s
+job 2834908 step 15
+memory: rank 0 167.9 MB, other processes min 36.6 MB, max 39.9 MB
+=== run 2 p=128 c=1 thread=0 mode=comm
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = comm
+total 1.754 s (compute max 0.000 s, waiting in Waitall max 1.735 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 16
+memory: rank 0 175.3 MB, other processes min 37.0 MB, max 59.0 MB
+=== run 2 p=128 c=1 thread=0 mode=both
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = both
+total 16.020 s (compute max 15.836 s, waiting in Waitall max 1.375 s)
+gemm max 11.581 s, rest of compute (norms + inserts) max 4.940 s
+job 2834908 step 17
+memory: rank 0 171.0 MB, other processes min 39.7 MB, max 43.0 MB
+=== run 3 p=64 c=2 thread=1 mode=compute
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = compute
+total 26.648 s (compute max 26.612 s, waiting in Waitall max 0.000 s)
+gemm max 18.311 s, rest of compute (norms + inserts) max 8.541 s
+job 2834908 step 18
+memory: rank 0 120.4 MB, other processes min 36.5 MB, max 39.4 MB
+=== run 3 p=64 c=2 thread=1 mode=comm
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = comm
+total 0.999 s (compute max 0.000 s, waiting in Waitall max 0.977 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 19
+memory: rank 0 122.5 MB, other processes min 39.0 MB, max 43.4 MB
+=== run 3 p=64 c=2 thread=1 mode=both
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 26.875 s (compute max 26.837 s, waiting in Waitall max 1.561 s)
+gemm max 18.602 s, rest of compute (norms + inserts) max 8.739 s
+job 2834908 step 20
+memory: rank 0 125.7 MB, other processes min 43.4 MB, max 47.3 MB
+=== run 3 p=64 c=2 thread=0 mode=compute
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = compute
+total 24.494 s (compute max 24.455 s, waiting in Waitall max 0.000 s)
+gemm max 16.905 s, rest of compute (norms + inserts) max 7.550 s
+job 2834908 step 21
+memory: rank 0 118.9 MB, other processes min 36.4 MB, max 40.3 MB
+=== run 3 p=64 c=2 thread=0 mode=comm
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = comm
+total 0.989 s (compute max 0.000 s, waiting in Waitall max 0.969 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 22
+memory: rank 0 123.5 MB, other processes min 39.7 MB, max 43.7 MB
+=== run 3 p=64 c=2 thread=0 mode=both
+personal: n = 524288, d = 64, p = 64, k = 10, B = 256, mode = both
+total 24.991 s (compute max 24.827 s, waiting in Waitall max 2.824 s)
+gemm max 17.145 s, rest of compute (norms + inserts) max 7.682 s
+job 2834908 step 23
+memory: rank 0 124.7 MB, other processes min 41.7 MB, max 46.2 MB
+=== run 3 p=128 c=1 thread=0 mode=compute
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = compute
+total 15.810 s (compute max 15.790 s, waiting in Waitall max 0.000 s)
+gemm max 11.606 s, rest of compute (norms + inserts) max 4.868 s
+job 2834908 step 24
+memory: rank 0 167.9 MB, other processes min 36.6 MB, max 38.9 MB
+=== run 3 p=128 c=1 thread=0 mode=comm
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = comm
+total 1.755 s (compute max 0.000 s, waiting in Waitall max 1.733 s)
+gemm max 0.000 s, rest of compute (norms + inserts) max 0.000 s
+job 2834908 step 25
+memory: rank 0 177.2 MB, other processes min 37.0 MB, max 60.0 MB
+=== run 3 p=128 c=1 thread=0 mode=both
+personal: n = 524288, d = 64, p = 128, k = 10, B = 256, mode = both
+total 15.973 s (compute max 15.837 s, waiting in Waitall max 1.343 s)
+gemm max 11.608 s, rest of compute (norms + inserts) max 4.946 s
+job 2834908 step 26
+memory: rank 0 172.0 MB, other processes min 39.8 MB, max 42.0 MB
